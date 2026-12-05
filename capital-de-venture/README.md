@@ -1,10 +1,16 @@
 # capital de venturé
 
-astro + tailwind css v4 + typescript.
+astro + tailwind css v4 + typescript, deployed on vercel.
 
     npm install
-    npm run dev       # http://localhost:4321
-    npm run build     # outputs to dist/
-    npm run check     # optional type check
+    npm run dev
 
-deploys to vercel with no extra setup (static output, no adapter needed). the contact form opens the visitor's mail app addressed to capitaldeventure@gmail.com.
+## contact form
+`/api/contact` saves each pitch to turso and emails it to capitaldeventure@gmail.com via resend.
+set these environment variables (locally in a `.env` file, and in vercel under settings, environment variables):
+
+    TURSO_DATABASE_URL
+    TURSO_AUTH_TOKEN
+    RESEND_API_KEY
+
+see `.env.example`. do not commit `.env`.

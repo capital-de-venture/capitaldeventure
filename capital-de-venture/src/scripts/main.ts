@@ -24,11 +24,24 @@ if (glow && matchMedia('(hover: hover)').matches) {
 }
 
 const form = document.getElementById('contact-form') as HTMLFormElement | null;
-form?.addEventListener('submit', (e) => {
+const status = document.getElementById('form-status');
+form?.addEventListener('submit', async (e) => {
   e.preventDefault();
-  const d = new FormData(form);
-  const body = `${d.get('message')}\n\n${d.get('name')}\n${d.get('email')}`;
-  location.href = `mailto:capitaldeventure@gmail.com?subject=${encodeURIComponent('hello from ' + d.get('name'))}&body=${encodeURIComponent(body)}`;
+  const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+  const d = Object.fromEntries(new FormData(form)) as Record<string, string>;
+  btn.disabled = true; btn.style.opacity = '.5';
+  if (status) status.textContent = 'sending your message…';
+  try {
+    const res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
+    const out = (await res.json()) as { ok: boolean; error?: string };
+    if (!res.ok || !out.ok) throw new Error(out.error);
+    form.reset();
+    if (status) status.textContent = 'thank you. your message has reached us and we will reply soon.';
+  } catch (err) {
+    if (status) status.textContent = (err as Error).message || 'something went wrong. please email us at capitaldeventure@gmail.com.';
+  } finally {
+    btn.disabled = false; btn.style.opacity = '';
+  }
 });
 
 // globe

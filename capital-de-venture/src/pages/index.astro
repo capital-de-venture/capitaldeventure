@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 
 const email = 'capitaldeventure@gmail.com';
-const links = [['approach', '#approach'], ['focus', '#focus'], ['contact', '#contact']];
+const links = [['approach', '#approach'], ['focus', '#focus']];
 const sectors = [
   ['fintech & infrastructure', 'payments, lending and the rails that move money across borders.'],
   ['ai & software', 'applied intelligence and tools that change how companies work.'],
@@ -27,7 +27,7 @@ const logo = `<img src="/logo.webp" alt="" width="48" height="48" class="h-9 w-9
       </a>
       <nav class="hidden items-center gap-10 text-sm tracking-widest text-mute md:flex" aria-label="main">
         {links.map(([l, h]) => <a href={h} class="transition-colors hover:text-gold-soft">{l}</a>)}
-        <a href="#contact" class="border border-gold/60 px-5 py-2 text-gold-soft transition-colors hover:bg-gold hover:text-black">get in touch</a>
+        <a href="#contact" class="border border-gold/60 px-5 py-2 text-gold-soft transition-colors hover:bg-gold hover:text-black">contact</a>
       </nav>
       <button id="menu-toggle" class="flex h-11 w-11 flex-col items-center justify-center gap-1.5 md:hidden" aria-label="menu" aria-expanded="false" aria-controls="menu">
         <span class="h-px w-6 bg-gold"></span><span class="h-px w-6 bg-gold"></span>
@@ -36,6 +36,7 @@ const logo = `<img src="/logo.webp" alt="" width="48" height="48" class="h-9 w-9
     <nav id="menu" class="hidden border-t border-line bg-black/95 px-5 py-6 md:hidden" aria-label="mobile">
       <div class="flex flex-col gap-5 font-display text-3xl text-gold-soft">
         {links.map(([l, h]) => <a href={h}>{l}</a>)}
+        <a href="#contact">contact</a>
       </div>
     </nav>
   </header>
@@ -117,7 +118,8 @@ const logo = `<img src="/logo.webp" alt="" width="48" height="48" class="h-9 w-9
           <p class="mt-6 max-w-md font-light leading-relaxed text-ivory/70">tell us about your company. every message is read by a partner.</p>
           <a href={`mailto:${email}`} class="mt-10 inline-block break-all border-b border-gold pb-1 font-display text-2xl text-gold-soft transition-colors hover:text-gold sm:text-3xl">{email}</a>
         </div>
-        <form id="contact-form" class="space-y-7">
+        <form id="contact-form" class="relative space-y-7">
+          <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="absolute -left-[9999px] h-0 w-0 opacity-0" />
           {[['name', 'text', 'your name'], ['email', 'email', 'your email']].map(([n, t, l]) => (
             <label class="block">
               <span class="text-sm tracking-widest text-mute">{l}</span>
@@ -129,6 +131,7 @@ const logo = `<img src="/logo.webp" alt="" width="48" height="48" class="h-9 w-9
             <textarea name="message" rows="4" required class="mt-2 w-full resize-none border-b border-line bg-transparent py-3 text-lg text-ivory transition-colors focus:border-gold focus:outline-none"></textarea>
           </label>
           <button type="submit" data-mag class="bg-gold px-8 py-4 text-sm font-medium tracking-wider text-black transition-colors hover:bg-gold-soft">send message</button>
+          <p id="form-status" role="status" aria-live="polite" class="min-h-6 text-sm leading-relaxed text-gold-soft"></p>
         </form>
       </div>
     </section>

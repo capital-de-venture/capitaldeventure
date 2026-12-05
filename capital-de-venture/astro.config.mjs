@@ -1,3 +1,8 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
-export default defineConfig({ vite: { plugins: [tailwindcss()] } });
+import vercel from '@astrojs/vercel';
+
+export default defineConfig({
+  adapter: vercel(),
+  vite: { plugins: [tailwindcss()] },
+});
