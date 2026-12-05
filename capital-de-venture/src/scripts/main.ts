@@ -1,3 +1,4 @@
+import './premium';
 // nav state, mobile menu, cursor glow, contact form, and the hero globe
 
 const nav = document.getElementById('nav');
