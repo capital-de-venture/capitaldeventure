@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gold: #c9a24b;
+  --color-gold-soft: #e9d8a6;
+  --color-ivory: #efe9dc;
+  --color-mute: #8c8676;
+  --color-line: #2a2519;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Hanken Grotesk", system-ui, sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; background: #000; }
+  body {
+    font-family: var(--font-sans);
+    background: #000;
+    color: var(--color-ivory);
+    text-transform: lowercase;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  input, textarea, button { text-transform: lowercase; font: inherit; }
+  ::selection { background: var(--color-gold); color: #000; }
+  :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
+}
+
+@layer components {
+  .gold-text {
+    background: linear-gradient(100deg, #8f6f26, #e9d8a6 40%, #c9a24b 60%, #f4e7bd);
+    background-size: 200% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: sheen 7s linear infinite;
+  }
+  .rise { opacity: 0; transform: translateY(24px); animation: rise 1.1s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: var(--d, 0s); }
+  .row-line { position: relative; }
+  .row-line::after {
+    content: ""; position: absolute; left: 0; bottom: -1px; height: 1px; width: 100%;
+    background: var(--color-gold); transform: scaleX(0); transform-origin: left; transition: transform .7s cubic-bezier(.2,.7,.2,1);
+  }
+  .row-line:hover::after, .row-line:focus-within::after { transform: scaleX(1); }
+  .marquee { animation: marquee 38s linear infinite; }
+}
+
+@keyframes sheen { to { background-position: -200% 0; } }
+@keyframes rise { to { opacity: 1; transform: none; } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-text, .marquee { animation: none; }
+  .rise { animation: none; opacity: 1; transform: none; }
+  html { scroll-behavior: auto; }
+}

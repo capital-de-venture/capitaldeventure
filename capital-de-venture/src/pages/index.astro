@@ -1,0 +1,136 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const email = 'capitaldeventure@gmail.com';
+const links = [['approach', '#approach'], ['focus', '#focus'], ['contact', '#contact']];
+const sectors = [
+  ['fintech & infrastructure', 'payments, lending and the rails that move money across borders.'],
+  ['ai & software', 'applied intelligence and tools that change how companies work.'],
+  ['climate & energy', 'technology that makes power, food and materials cleaner and cheaper.'],
+  ['health & life sciences', 'diagnostics, devices and platforms that improve how people live.'],
+];
+const steps = [
+  ['source', 'we meet founders early, through trusted networks and direct conversations.'],
+  ['diligence', 'we study the market, the product and the team with equal rigour.'],
+  ['partner', 'we invest decisively and sit beside you on the hard decisions.'],
+  ['scale', 'we open doors to customers, talent and follow-on capital until exit.'],
+];
+const ticker = ['fintech', 'artificial intelligence', 'climate', 'health', 'infrastructure', 'enterprise software', 'marketplaces'];
+const logo = `<svg viewBox="0 0 64 64" class="h-8 w-8" fill="none" stroke="#c9a24b" stroke-width="2.5" aria-hidden="true"><circle cx="32" cy="32" r="22"/><ellipse cx="32" cy="32" rx="9" ry="22"/><path d="M10 32h44M14 21h36M14 43h36"/></svg>`;
+---
+<Layout title="capital de venturé" description="capital de venturé is a venture capital firm backing bold founders with patient capital.">
+  <header id="nav" class="fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)]">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
+      <a href="#top" class="flex items-center gap-3" aria-label="capital de venturé home">
+        <Fragment set:html={logo} />
+        <span class="font-display text-xl tracking-wide text-gold-soft sm:text-2xl">capital de venturé</span>
+      </a>
+      <nav class="hidden items-center gap-10 text-sm tracking-widest text-mute md:flex" aria-label="main">
+        {links.map(([l, h]) => <a href={h} class="transition-colors hover:text-gold-soft">{l}</a>)}
+        <a href="#contact" class="border border-gold/60 px-5 py-2 text-gold-soft transition-colors hover:bg-gold hover:text-black">get in touch</a>
+      </nav>
+      <button id="menu-toggle" class="flex h-11 w-11 flex-col items-center justify-center gap-1.5 md:hidden" aria-label="menu" aria-expanded="false" aria-controls="menu">
+        <span class="h-px w-6 bg-gold"></span><span class="h-px w-6 bg-gold"></span>
+      </button>
+    </div>
+    <nav id="menu" class="hidden border-t border-line bg-black/95 px-5 py-6 md:hidden" aria-label="mobile">
+      <div class="flex flex-col gap-5 font-display text-3xl text-gold-soft">
+        {links.map(([l, h]) => <a href={h}>{l}</a>)}
+      </div>
+    </nav>
+  </header>
+
+  <main id="top" class="relative z-10">
+    <section class="relative mx-auto grid min-h-[100svh] max-w-7xl items-center gap-4 px-5 pb-16 pt-28 sm:px-8 lg:grid-cols-2 lg:gap-8">
+      <div>
+        <p class="rise mb-6 text-sm tracking-[.25em] text-mute" style="--d:.1s">venture capital</p>
+        <h1 class="font-display text-[clamp(2.9rem,9vw,6.5rem)] font-medium leading-[.98]">
+          <span class="rise block" style="--d:.25s">patient capital</span>
+          <span class="rise gold-text block pb-2 italic" style="--d:.45s">for bold founders.</span>
+        </h1>
+        <p class="rise mt-8 max-w-md text-base font-light leading-relaxed text-ivory/75 sm:text-lg" style="--d:.7s">
+          we back early-stage companies building the infrastructure of tomorrow, and stay beside them from the first cheque to the exit.
+        </p>
+        <div class="rise mt-10 flex flex-wrap gap-4" style="--d:.9s">
+          <a href="#contact" class="bg-gold px-7 py-3.5 text-sm font-medium tracking-wider text-black transition-colors hover:bg-gold-soft">pitch us</a>
+          <a href="#approach" class="border border-line px-7 py-3.5 text-sm tracking-wider text-ivory transition-colors hover:border-gold">how we invest</a>
+        </div>
+      </div>
+      <div class="rise relative mx-auto aspect-square w-full max-w-[640px]" style="--d:.5s">
+        <canvas id="globe" class="h-full w-full cursor-grab touch-pan-y active:cursor-grabbing" aria-label="a rotating gold globe connecting global investments" role="img"></canvas>
+      </div>
+    </section>
+
+    <div class="overflow-hidden border-y border-line py-5" aria-hidden="true">
+      <div class="marquee flex w-max gap-12 whitespace-nowrap font-display text-2xl text-mute sm:text-3xl">
+        {[0, 1].map(() => ticker.map((t) => <span class="flex items-center gap-12">{t}<i class="h-1.5 w-1.5 rotate-45 bg-gold"></i></span>))}
+      </div>
+    </div>
+
+    <section class="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-36">
+      <div class="grid gap-10 lg:grid-cols-12">
+        <h2 class="font-display text-4xl leading-tight sm:text-6xl lg:col-span-7">we invest early, and we stay late.</h2>
+        <p class="max-w-lg self-end text-lg font-light leading-relaxed text-ivory/70 lg:col-span-5">
+          capital de venturé is built on a simple belief: great companies take time. we write the first cheque, then keep supporting founders through every stage of growth, with capital, counsel and introductions.
+        </p>
+      </div>
+    </section>
+
+    <section id="focus" class="mx-auto max-w-7xl px-5 pb-24 sm:px-8 sm:pb-36">
+      <h2 class="mb-12 font-display text-3xl text-gold-soft sm:text-5xl">where we focus</h2>
+      <ul class="border-t border-line">
+        {sectors.map(([t, d]) => (
+          <li class="row-line grid gap-3 border-b border-line py-8 transition-colors hover:bg-gold/[.03] sm:grid-cols-2 sm:py-10 sm:px-4">
+            <h3 class="font-display text-3xl sm:text-4xl">{t}</h3>
+            <p class="max-w-md font-light leading-relaxed text-mute sm:justify-self-end">{d}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="approach" class="border-y border-line bg-gradient-to-b from-black to-[#0a0804] py-24 sm:py-36">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <h2 class="mb-14 max-w-2xl font-display text-4xl leading-tight sm:text-6xl">our approach, from first meeting to exit.</h2>
+        <ol class="grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-4">
+          {steps.map(([t, d], i) => (
+            <li class="bg-black p-8 transition-colors hover:bg-[#0d0a05]">
+              <span class="font-display text-5xl text-gold">{i + 1}</span>
+              <h3 class="mt-6 font-display text-3xl">{t}</h3>
+              <p class="mt-3 font-light leading-relaxed text-mute">{d}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section id="contact" class="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-36">
+      <div class="grid gap-16 lg:grid-cols-2">
+        <div>
+          <h2 class="font-display text-4xl leading-tight sm:text-6xl">building something <span class="gold-text italic">extraordinary?</span></h2>
+          <p class="mt-6 max-w-md font-light leading-relaxed text-ivory/70">tell us about your company. every message is read by a partner.</p>
+          <a href={`mailto:${email}`} class="mt-10 inline-block break-all border-b border-gold pb-1 font-display text-2xl text-gold-soft transition-colors hover:text-gold sm:text-3xl">{email}</a>
+        </div>
+        <form id="contact-form" class="space-y-7">
+          {[['name', 'text', 'your name'], ['email', 'email', 'your email']].map(([n, t, l]) => (
+            <label class="block">
+              <span class="text-sm tracking-widest text-mute">{l}</span>
+              <input name={n} type={t} required autocomplete={n} class="mt-2 w-full border-b border-line bg-transparent py-3 text-lg text-ivory transition-colors focus:border-gold focus:outline-none" />
+            </label>
+          ))}
+          <label class="block">
+            <span class="text-sm tracking-widest text-mute">about your company</span>
+            <textarea name="message" rows="4" required class="mt-2 w-full resize-none border-b border-line bg-transparent py-3 text-lg text-ivory transition-colors focus:border-gold focus:outline-none"></textarea>
+          </label>
+          <button type="submit" class="bg-gold px-8 py-4 text-sm font-medium tracking-wider text-black transition-colors hover:bg-gold-soft">send message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative z-10 border-t border-line px-5 pb-[calc(2rem+env(safe-area-inset-bottom))] pt-10 sm:px-8">
+    <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 text-sm text-mute sm:flex-row sm:items-center">
+      <span class="flex items-center gap-3"><Fragment set:html={logo} />capital de venturé</span>
+      <span>© 2026 capital de venturé. all rights reserved.</span>
+    </div>
+  </footer>
+</Layout>
