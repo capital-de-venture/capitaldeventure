@@ -16,7 +16,7 @@ const steps = [
   ['scale', 'we open doors to customers, talent and follow-on capital until exit.'],
 ];
 const ticker = ['fintech', 'artificial intelligence', 'climate', 'health', 'infrastructure', 'enterprise software', 'marketplaces'];
-const logo = `<svg viewBox="0 0 64 64" class="h-8 w-8" fill="none" stroke="#c9a24b" stroke-width="2.5" aria-hidden="true"><circle cx="32" cy="32" r="22"/><ellipse cx="32" cy="32" rx="9" ry="22"/><path d="M10 32h44M14 21h36M14 43h36"/></svg>`;
+const logo = `<img src="/logo.webp" alt="" width="48" height="48" class="h-9 w-9 rounded-full object-cover" />`;
 ---
 <Layout title="capital de venturé" description="capital de venturé is a venture capital firm backing bold founders with patient capital.">
   <header id="nav" class="fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)]">
@@ -68,11 +68,14 @@ const logo = `<svg viewBox="0 0 64 64" class="h-8 w-8" fill="none" stroke="#c9a2
     </div>
 
     <section class="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-36">
-      <div class="grid gap-10 lg:grid-cols-12">
-        <h2 class="font-display text-4xl leading-tight sm:text-6xl lg:col-span-7">we invest early, and we stay late.</h2>
-        <p class="max-w-lg self-end text-lg font-light leading-relaxed text-ivory/70 lg:col-span-5">
-          capital de venturé is built on a simple belief: great companies take time. we write the first cheque, then keep supporting founders through every stage of growth, with capital, counsel and introductions.
-        </p>
+      <div class="grid items-center gap-14 lg:grid-cols-2">
+        <div>
+          <h2 class="font-display text-4xl leading-tight sm:text-6xl">we invest early, and we stay late.</h2>
+          <p class="mt-8 max-w-lg text-lg font-light leading-relaxed text-ivory/70">
+            capital de venturé is built on a simple belief: great companies take time. we write the first cheque, then keep supporting founders through every stage of growth, with capital, counsel and introductions.
+          </p>
+        </div>
+        <img src="/logo-lg.webp" alt="capital de venturé gold globe" width="900" height="900" loading="lazy" class="breathe mx-auto w-full max-w-md [mask-image:radial-gradient(closest-side,#000_94%,transparent)]" />
       </div>
     </section>
 

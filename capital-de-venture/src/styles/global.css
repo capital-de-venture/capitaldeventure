@@ -51,3 +51,7 @@
   .rise { animation: none; opacity: 1; transform: none; }
   html { scroll-behavior: auto; }
 }
+
+.breathe { animation: breathe 7s ease-in-out infinite; }
+@keyframes breathe { 50% { filter: brightness(1.18) drop-shadow(0 0 30px rgba(201,162,75,.25)); } }
+@media (prefers-reduced-motion: reduce) { .breathe { animation: none; } }
